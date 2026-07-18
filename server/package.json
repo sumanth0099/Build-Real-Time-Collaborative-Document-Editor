@@ -1,0 +1,15 @@
+{
+  "name": "collab-editor-server",
+  "version": "1.0.0",
+  "description": "WebSocket relay server for the collaborative editor using y-websocket",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "y-websocket": "^2.1.0",
+    "yjs": "^13.6.27"
+  }
+}

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  websocket-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.server
+    ports:
+      - "1234:1234"
+    environment:
+      - PORT=1234
+      - HOST=0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:1234/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_WS_URL=ws://websocket-server:1234
+    depends_on:
+      websocket-server:
+        condition: service_healthy
+    restart: unless-stopped
