@@ -1,0 +1,10 @@
+run:
+  command: npm run test
+  working_directory: .
+
+description: >
+  Runs the Vitest unit test suite that validates:
+  1. CRDT convergence — concurrent inserts from separate Y.Doc instances merge deterministically
+  2. Undo/Redo scoping — UndoManager only reverts local changes, not remote ones
+  3. Offline merge — documents updated independently sync correctly on reconnection
+  4. Serialization — binary state round-trips to/from localStorage without data loss
